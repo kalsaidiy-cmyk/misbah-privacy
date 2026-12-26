@@ -16,10 +16,10 @@ h2{font-size:1.1em;margin-top:1.7em;color:#6b4a1f}
 <h1>Privacy Policy — Misbah (MISBAH)</h1>
 <p class="meta">Last updated: 27 December 2026 · Applies to the Android app “Misbah — MISBAH” (com.tahaddi.nafs)</p>
 
-<div class="box"><strong>In short:</strong> the app has no account and no sign-up, and your data (daily progress, notes, bookmarks, settings) stays on your device. The only things that leave the device are an assistant question you choose to send, speech recognition when you use voice input, and downloads of Quran pages and audio.</div>
+<div class="box"><strong>In short:</strong> the app has no account and no sign-up, and your data (daily progress, notes, bookmarks, settings) stays on your device. What leaves the device is only what you choose to do yourself: a question to the assistant, a voice recording you ask to transcribe, your name if you ask it to be spoken, or search keywords in the fatwa section. There are no ads and no tracking.</div>
 
 <h2>1. No account, no sign-up</h2>
-<p>The app opens and works without an email, a phone number or an account on any service. We do not run a server that stores user accounts.</p>
+<p>The app opens and works without an email, a phone number or an account on any service. We do not hold user accounts.</p>
 
 <h2>2. Data on your device</h2>
 <p>All of the following is stored only on your device and is not transmitted anywhere:</p>
@@ -35,26 +35,44 @@ h2{font-size:1.1em;margin-top:1.7em;color:#6b4a1f}
 <h2>3. Location</h2>
 <p>Location permission is used to calculate prayer times and the qibla direction. The calculation happens on your device. We do not record or transmit your location. You can refuse the permission and enter your city manually; the app still works.</p>
 
-<h2>4. Microphone</h2>
-<p>The microphone is used only when you tap record yourself in the assistant or in recitation practice. We do not store your audio.</p>
-<p>Speech-to-text can happen in one of two ways:</p>
+<h2>4. Microphone and transcription</h2>
+<p>The microphone is used only when you tap record yourself in the assistant or in recitation practice.</p>
+<p>If you ask by voice, the recording becomes an audio file (m4a, up to 5 MB) and is sent to the app’s server, which passes it to a transcription provider to return text:</p>
 <ul>
-<li><strong>Your device’s speech recognition service</strong> (typically Google’s), in which case the audio is sent to Google under Google’s privacy policy.</li>
-<li><strong>An engine that runs on the device</strong>, in which case the audio never leaves the phone.</li>
+<li><strong>Groq</strong> (api.groq.com) — a speech transcription model</li>
+<li><strong>Deepgram</strong> — a second transcription route we use as a fallback</li>
 </ul>
-<p>The recognised text is placed in the question field so you can edit or delete it before sending.</p>
+<p>What is sent with the recording: the file itself, your language and the file type. No name, no account, no location.</p>
+<p><strong>No recording is stored</strong> — the server returns the text and that is all. The text appears in the question field so you can edit or delete it before sending.</p>
 
 <h2>5. Assistant</h2>
-<p>When you send a question, the text is sent to the app’s server, which uses an AI service to prepare the reply. We do not send your name, phone number, location or any device data with it — only the text you wrote.</p>
-<p>Please do not type sensitive personal data (full name, phone number, address, bank details) into the assistant. Religious answers are guidance only; for an official fatwa, consult Dar al-Ifta or IslamWeb directly.</p>
+<p>When you send a question, this goes to the app’s server:</p>
+<ul>
+<li>the text of your question (up to 1,200 characters)</li>
+<li>the last 8 messages of the conversation, each up to 600 characters</li>
+<li>the tafsir text, if you chose to attach it</li>
+</ul>
+<p>The server sends that to a single provider to produce the reply: <strong>Groq</strong> (api.groq.com), using a key held on the server — not inside the app and not on your device.</p>
+<p><strong>What is not sent:</strong> no name, no email, no phone number, no location, no device identifier and no advertising ID.</p>
+<p>Without an internet connection, the question is saved on your device and sent when the connection returns, and the assistant answers from the on-device library.</p>
+<p>Religious answers are guidance only; for an official fatwa, consult Dar al-Ifta or IslamWeb directly.</p>
 
-<h2>6. Downloads</h2>
+<h2>6. Speaking your name in the welcome</h2>
+<p>If you turn on having the app speak your name in the welcome, the name you typed yourself is sent to the app’s server and then to <strong>Groq</strong> (a voice model) to return an audio file that pronounces it. Neither the name nor the audio file is stored afterwards. This is optional — if you do not turn it on, nothing is sent.</p>
+
+<h2>7. Checking Quran verse text</h2>
+<p>To confirm that a verse shown in the app is written correctly, we send <strong>only the surah number and the verse number</strong> to <strong>api.alquran.cloud</strong> and compare the text. No information about you is in that request.</p>
+
+<h2>8. Fatwa section</h2>
+<p>The fatwa section is separate from the assistant: it sends <strong>only the search keywords</strong> to <strong>Dar al-Ifta (Egypt)</strong> and <strong>IslamWeb</strong> to fetch the answer from its source. No information about you is sent with them. Those sites have their own privacy policies.</p>
+
+<h2>9. Downloads</h2>
 <p>Quran pages and recitations are downloaded from hosting servers. The hosting provider sees your IP address, as any website would. Once downloaded, files stay on your device and work offline.</p>
 
-<h2>7. Notifications and alarms</h2>
+<h2>10. Notifications and alarms</h2>
 <p>Adhan, dhikr and verse notifications are generated locally on your device and are not calculated on a server.</p>
 
-<h2>8. Permissions and why</h2>
+<h2>11. Permissions and why</h2>
 <ul>
 <li><strong>Location</strong> — prayer times and qibla</li>
 <li><strong>Notifications and exact alarms</strong> — adhan and reminders at the exact time</li>
@@ -65,20 +83,28 @@ h2{font-size:1.1em;margin-top:1.7em;color:#6b4a1f}
 </ul>
 <p>No permission runs in the background without a stated purpose, and you can revoke any of them in Android settings at any time.</p>
 
-<h2>9. No selling, no sharing</h2>
-<p>We do not sell your data and do not share it with third parties other than those named above (speech recognition, the AI service, and the download host).</p>
+<h2>12. What is kept on the server</h2>
+<p>We do not keep your questions or replies permanently: there is no user database, no Google Drive files and no spreadsheets.</p>
+<ul>
+<li><strong>Temporary cache:</strong> assistant replies are cached inside Google’s infrastructure for up to 6 hours and then expire on their own.</li>
+<li><strong>Request counter:</strong> we count requests per hour as a number only, with no link to your question or to you.</li>
+<li><strong>Platform logs:</strong> the service runs on Google Apps Script, so Google retains execution logs under its own privacy policy, even though the app itself writes nothing about you.</li>
+</ul>
+
+<h2>13. No selling, no sharing</h2>
+<p>We do not sell your data. The only third parties that receive anything are the ones named above: Groq (replies, voice and transcription), Deepgram (fallback transcription), api.alquran.cloud (verse numbers), Dar al-Ifta and IslamWeb (search keywords), and the download host (IP address).</p>
 <p><strong>The app shows no ads and does not use an advertising ID or any tracking tool.</strong></p>
 
-<h2>10. Children</h2>
+<h2>14. Children</h2>
 <p>The app is not directed to children under 13, and we do not knowingly collect data from children.</p>
 
-<h2>11. Your choices</h2>
-<p>Because the data lives on your device, you control it: clearing the app’s data in Android settings removes everything. For any privacy question, email us below.</p>
+<h2>15. Your choices</h2>
+<p>Because the data lives on your device, you control it: clearing the app’s data in Android settings removes everything. For any privacy question, or to ask what is stored, email us below.</p>
 
-<h2>12. Changes</h2>
+<h2>16. Changes</h2>
 <p>If this policy changes, we will update the date above and publish the revision at the same link. Material changes will also be noted inside the app.</p>
 
-<h2>13. Contact</h2>
+<h2>17. Contact</h2>
 <p>Privacy questions: <a href="mailto:kalsaidiy@gmail.com">kalsaidiy@gmail.com</a><br>
 Developer: Karim Mostafa</p>
 </body>
